@@ -26,8 +26,8 @@ A page change: it arrives over the air, nothing to install. The page carries **v
 - **The same on the other side:** someone who died before their second birthday reads *Lived 5
   months* instead of *Lived 0*.
 - Nothing is added to the family and nothing new is written down: it is the same dates, read
-  differently, everywhere the age is shown (a person's page, the list, the birthdays sheet, the
-  PDF).
+  differently, on the one screen that prints an age: a person's own page. The list, the birthdays
+  sheet and the PDF print the dates, and are exactly as they were.
 
 ### Verified
 - `node --check` on the page's script; the What's New JSON parses (55 entries, first 1.6.20).
