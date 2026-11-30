@@ -11,6 +11,46 @@ fallback you can always **Backup (JSON)** and **Restore from backup** — a back
 in any version re-imports into any other.
 
 
+## 2026-11-30 — v1.6.19: two families stand apart, and the lines stay readable
+
+A page change: it arrives over the air, nothing to install. The page carries **v1.6.19** now.
+
+### Changed
+- **A clear gap between two families.** A box belongs to the blood line at the top of its own
+  parents, and two neighbouring boxes that do not share one are separated by 26px on a phone and
+  36px on a tablet on top of the ordinary column gap, so a couple who married into the family no
+  longer stands shoulder to shoulder with the family beside them. The map is wider by roughly one
+  such gap per family boundary.
+- **A family's own children stay in one run.** The family a child married into used to be laid
+  out between two of their brothers and sisters; it is now set beside the whole run, so the
+  brothers and sisters sit together under their own mother and father and the in-law family is a
+  block to one side.
+- **The lines keep their weight at every zoom.** The map is a div scaled by a CSS transform, so a
+  1.6px line was a 0.4px hairline at the zoom a big family opens at. The stroke width is now
+  divided by the zoom (`--lw`, set in `applyView`), so a line is 1.8px on the screen at any zoom,
+  capped at 18 user units. The line colour is a shade stronger in both themes, the break around a
+  crossing is 9px instead of 7px, and the bar that joins a couple is drawn in the connectors'
+  colour rather than the border's.
+- Nothing is added to the family and nothing new is written down: the stored people, the boxes,
+  the rows, the row order and the folded branches are exactly as they were.
+
+### Verified
+- `node --check` on the page's script; the What's New JSON parses (54 entries, first 1.6.19).
+- In a browser, on a generated 65-person family of five blood lines married across each other (the
+  shape that used to weave families together): boxes of different blood lines that stood one 30px
+  column apart in a row now stand 324px apart at phone width and 478px at desktop width, with **0
+  overlapping boxes** in either. The canvas is 396px wider (11 boundaries x 36px) and the rows are
+  the same height.
+- The run of a family's own children tightened: the worst case was 8 empty columns between two of
+  one box's children before and 6 after.
+- The line weight is 1.8px on the screen at zoom 0.32 (5.63 user units) instead of 0.51px, and the
+  stroke rises with the zoom-out rather than the line shrinking; the crossing break is 9 user units.
+
+### Not verified
+- A physical Android device, and the reported 202-person family itself (no backup of it here): the
+  separation and the run of brothers and sisters were checked against a generated family of the
+  same shape, not the real one.
+
 ## 2026-11-27 — v1.6.18: height, eye colour, hair colour and conditions on each person
 
 A page change: it arrives over the air, nothing to install. The page carries **v1.6.18** now.
