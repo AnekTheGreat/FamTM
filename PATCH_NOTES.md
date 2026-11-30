@@ -11,6 +11,36 @@ fallback you can always **Backup (JSON)** and **Restore from backup** — a back
 in any version re-imports into any other.
 
 
+## 2026-11-30 — v1.6.20: a baby's age is counted in months
+
+A page change: it arrives over the air, nothing to install. The page carries **v1.6.20** now.
+
+### Changed
+- **Under two, an age is the months lived.** A child of eleven months read *Age 0* and a child a
+  month short of two read *Age 1* — whole years cannot say the ages that change fastest. They now
+  read *Age 11 months* and *Age 23 months*, with *Age 1 month* and *under a month* for the first
+  weeks, and the years from the second birthday on.
+- **The month turns on the day of the month**, the rule the years already used (a birthday still
+  to come in the current month is not counted), so the count changes on the right morning. A birth
+  date with no month on it is still counted in years, because there is no month to count.
+- **The same on the other side:** someone who died before their second birthday reads *Lived 5
+  months* instead of *Lived 0*.
+- Nothing is added to the family and nothing new is written down: it is the same dates, read
+  differently, everywhere the age is shown (a person's page, the list, the birthdays sheet, the
+  PDF).
+
+### Verified
+- `node --check` on the page's script; the What's New JSON parses (55 entries, first 1.6.20).
+- `age()` called in the browser with model dates, today being 30 Nov 2026: born 15 Jan 2025 →
+  *Age 22 months*; born 1 May 2026 → *Age 6 months*; born 20 Nov 2026 → *under a month*; born
+  1 Oct 2026 → *Age 1 month*; born 10 Feb 2024 → *Age 2*; born 1980 → *Age 46* (no month to count);
+  born 1 Jan 2025, died 1 Jun 2025 → *Lived 5 months*; born 1950, died 1983 → *Lived 33*.
+
+### Not verified
+- A physical Android device. The months are read from the same stored dates as the years, so a
+  person whose birth is only a year (or a year and a month) is unchanged and was checked only
+  through the years path.
+
 ## 2026-11-30 — v1.6.19: two families stand apart, and the lines stay readable
 
 A page change: it arrives over the air, nothing to install. The page carries **v1.6.19** now.
