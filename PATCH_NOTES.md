@@ -11,6 +11,46 @@ fallback you can always **Backup (JSON)** and **Restore from backup** — a back
 in any version re-imports into any other.
 
 
+## 2026-12-03 — v1.6.21: the map follows the hand, and a tap is answered at once
+
+A page change: it arrives over the air, nothing to install. The page carries **v1.6.21** now.
+
+### Changed
+- **A zoom is a zoom, not a redraw.** `+`, `−` and **Fit** used to build the whole family again — every box
+  and every line — just to change the scale. They now move and scale the tree that is already on the page:
+  a zoom press **9.5 ms → 1.8 ms** and **Fit 11.5 ms → 1.2 ms**, and not one box is replaced in the DOM.
+- **Drag and pinch move the map once per frame.** Every reading of the finger used to write a new transform;
+  60 moves now write one instead of 60, and the panel is measured when the finger goes down rather than on
+  every move. The line width the map already corrects for zoom still updates, from the same place.
+- **A photo is decoded when it comes into view** (`loading="lazy" decoding="async"`), so a family with a
+  picture on every card no longer decodes all of them at once when a screen opens.
+- **The marriage bars** between a couple are all measured before any of them is moved, so the page is laid
+  out once for the whole tree instead of once for each couple in it.
+- **The search box redraws once after a pause** instead of on every letter, and only while the list is on
+  screen.
+- **A tap is answered immediately**: `touch-action:manipulation` on the controls, cards and rows, and
+  `-webkit-tap-highlight-color:transparent`, so the browser's double-tap wait and its grey flash are gone.
+
+### Not changed
+- The boxes, the layout, the connector code, the storage format, the backups and the PDF export are
+  untouched. Nothing new is stored and no file changes shape.
+
+### Verified
+- `node --check` on the page's script; the What's New JSON parses (56 entries, first 1.6.21).
+- In a 390×844 browser on a generated 165-person family (146 drawn boxes, the same data measuring 1.6.20
+  and 1.6.21): a zoom press no longer replaces any element in the DOM; `+`, `−` and `Fit` still change the
+  scale; dragging still pans and writes one transform for 60 moves; `▾` still folds a branch; tapping a
+  name still opens that person; the search box still narrows to the matching names and clears again.
+- The zoom-corrected line width still follows the zoom (18.00 at the Fit zoom, 15.00 one step in).
+- 1.6.20's ages and 1.6.19's family spacing are in the same page and still run: a May 2026 birth reads
+  *Age 7 months*.
+
+### Not verified
+- A physical Android phone. The timings are from a desktop browser on the same page and data, and are
+  reported as that rather than as a frame rate on a phone.
+- The real 165-person family (no backup to hand — the test family is generated).
+
+
 ## 2026-11-30 — v1.6.20: a baby's age is counted in months
 
 A page change: it arrives over the air, nothing to install. The page carries **v1.6.20** now.
